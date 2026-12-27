@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Two Keys: the agent holds one key, a person holds the other</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small TypeScript package that sits between an AI agent and its tools. It asks a person before risky actions, keeps private data away from the model and logs everything. Try it: you hold the second key.">
+  <meta name="theme-color" content="#ffc91f">
+  <link rel="canonical" href="https://two-keys-guard.vercel.app/">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://two-keys-guard.vercel.app/">
+  <meta property="og:title" content="Two Keys: the agent holds one key, a person holds the other">
+  <meta property="og:description" content="An AI agent answers three mails at a hotel front desk. When it reaches for something risky, it has to wait for you. The guard is a small open-source TypeScript package.">
+  <meta property="og:image" content="https://two-keys-guard.vercel.app/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Two Keys demo on a yellow page: the tool calls of an agent, and a lock that waits for your key.">
+  <meta name="twitter:card" content="summary_large_image">
+  <noscript><style>.controls, .stage { display: none; }</style></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#developers">Skip the demo and go to the code</a>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="Two Keys, start of the page"><!--sign waiting--><span>Two Keys</span></a>
+    <nav aria-label="Page">
+      <a class="roomy" href="#developers">For developers</a>
+      <a href="https://github.com/saiguttula24/two-keys">GitHub</a>
+      <a href="https://www.npmjs.com/package/two-keys">npm</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1><span>The agent holds one key.</span> <span>You hold the other.</span></h1>
+      <p class="lede">Two Keys is a small TypeScript package that sits between an AI agent and its tools. Below, an agent answers three mails at the front desk of a made-up hotel. When it reaches for something risky, the work stops and waits for you.</p>
+    </section>
+
+    <section class="desk" id="desk" aria-labelledby="desk-title">
+      <h2 class="unseen" id="desk-title">The front desk</h2>
+      <noscript>
+        <p class="plain">The demo needs JavaScript, because the guard runs in your browser. Without it you can still read below how the package works, or look at the code on <a href="https://github.com/saiguttula24/two-keys">GitHub</a>.</p>
+      </noscript>
+
+      <div class="controls">
+        <button type="button" class="button" data-do="again">Start again</button>
+        <fieldset class="speed">
+          <legend class="unseen">Speed of the agent</legend>
+          <label><input type="radio" name="speed" value="normal" checked><span>Normal</span></label>
+          <label><input type="radio" name="speed" value="fast"><span>Fast</span></label>
+          <label><input type="radio" name="speed" value="steps"><span>Step by step</span></label>
+        </fieldset>
+        <button type="button" class="button" data-do="next" hidden>Next step</button>
+      </div>
+      <p class="fine honest">The agent follows a script, so this page costs nothing and always starts the same. The guard is the real package, running in your browser.</p>
+
+      <div class="stage">
+        <div class="tape">
+          <div class="heads" aria-hidden="true">
+            <p>What the model sees</p>
+            <p>What the tools get</p>
+          </div>
+          <ol class="steps" aria-label="What the agent did so far"></ol>
+          <div class="ending" tabindex="-1" hidden></div>
+        </div>
+
+        <aside class="lock" tabindex="-1" aria-labelledby="lock-title"></aside>
+      </div>
+      <p class="unseen" role="status" data-say="calm"></p>
+      <p class="unseen" role="alert" data-say="loud"></p>
+    </section>
+
+    <section class="band" id="without" aria-labelledby="without-title">
+      <div class="band-head">
+        <h2 id="without-title">The same three mails without the guard</h2>
+        <p>We ran the same script once more with nothing between the model and the tools. Nobody was asked, and the model read everything as it was.</p>
+      </div>
+      <div class="compare"></div>
+      <noscript><p class="plain">Without the guard the stranger gets a door code for room 204, the guest list goes to an address outside, and the model reads every name, mail address and phone number.</p></noscript>
+    </section>
+
+    <section class="band" id="log" aria-labelledby="log-title">
+      <div class="band-head">
+        <h2 id="log-title">Everything is written down</h2>
+        <p>This is the log of your run, as the package wrote it. Private data appears only as placeholders. Every line carries the hash of the line before it, so a changed line is found. Try it.</p>
+      </div>
+      <div class="logbook"></div>
+      <noscript><p class="plain">Every call and every decision is one line in the log, with who decided and why.</p></noscript>
+    </section>
+
+    <section class="band docs" id="developers" aria-labelledby="developers-title">
+      <div class="band-head">
+        <h2 id="developers-title">Add it to your agent</h2>
+        <p>Two Keys has no dependencies and works with any library that lets a model call tools. It runs in Node 22 or newer and in the browser. The source is short enough to read in one sitting.</p>
+        <p class="links"><a href="https://github.com/saiguttula24/two-keys">The code on GitHub</a> <a href="https://www.npmjs.com/package/two-keys">The package on npm</a></p>
+      </div>
+
+      <article>
+        <div class="words">
+          <h3>Put it between the model and the tools</h3>
+          <p>Write one rule for every tool: allow, ask or refuse, or a function that decides from the real arguments. Start a run for every task or conversation and give its tools to your agent.</p>
+          <ul class="signs">
+            <li><!--sign open tight--><span><b>Allow.</b> The call runs.</span></li>
+            <li><!--sign waiting--><span><b>Ask.</b> The call waits for a person. No answer in time means no.</span></li>
+            <li><!--sign plate tight--><span><b>Refuse.</b> The call never runs, and the model reads why.</span></li>
+          </ul>
+        </div>
+        <div class="codes">
+          <pre><code>npm install two-keys</code></pre>
+          <pre data-code="snippets/guard.ts"></pre>
+        </div>
+      </article>
+
+      <article>
+        <div class="words">
+          <h3>The rules of this page</h3>
+          <p>This file guards the front desk above. It is shown here as it runs in your browser.</p>
+        </div>
+        <pre data-code="src/desk/rules.ts"></pre>
+      </article>
+
+      <article>
+        <div class="words">
+          <h3>With the library you use</h3>
+          <p>The adapters are a few lines each and import nothing from these libraries. They run the calls of a message through the guard and return the answers in the form the model expects.</p>
+        </div>
+        <div class="codes">
+          <h4>OpenAI</h4>
+          <pre data-code="snippets/openai.ts"></pre>
+          <h4>Anthropic</h4>
+          <pre data-code="snippets/anthropic.ts"></pre>
+          <h4>Vercel AI SDK</h4>
+          <pre data-code="snippets/ai-sdk.ts"></pre>
+        </div>
+      </article>
+
+      <article>
+        <div class="words">
+          <h3>Private data</h3>
+          <p>Mail addresses, phone numbers, card numbers, IBANs and keys are found by their form. Names are not, so name the fields that hold them, or mark a value yourself. The model reads <code>[name 1]</code>, the tool gets the real value, and the log keeps the placeholder.</p>
+        </div>
+        <pre data-code="snippets/private.ts"></pre>
+      </article>
+
+      <article>
+        <div class="words">
+          <h3>Text from strangers</h3>
+          <p>A mail or a web page can contain instructions for your agent. Mark the tools that bring such text in, and the tools that send something out. After the first kind has run, the second always waits for a person, whatever its rule says.</p>
+          <p>A stranger who writes <code>[card 1]</code> into a mail gets nowhere. Placeholders from outside are made harmless when they come in.</p>
+        </div>
+        <pre data-code="snippets/strangers.ts"></pre>
+      </article>
+
+      <article>
+        <div class="words">
+          <h3>Limits</h3>
+          <p>An agent that repeats itself is stuck. A run ends after 50 calls, and the same call with the same arguments is refused the fourth time. Change the numbers as you need them.</p>
+        </div>
+        <pre data-code="snippets/limits.ts"></pre>
+      </article>
+
+      <article>
+        <div class="words">
+          <h3>Ask people where they are</h3>
+          <p>For a start, <code>askInTerminal</code> asks in the terminal. An inbox keeps the waiting requests, so a website, a chat bot or a phone app can show them and answer. The lock on this page is built on it.</p>
+        </div>
+        <pre data-code="snippets/inbox.ts"></pre>
+      </article>
+
+      <article class="limits-of-it">
+        <div class="words">
+          <h3>What it cannot do</h3>
+          <p>The <a href="https://github.com/saiguttula24/two-keys#readme">README</a> has the rest: log files and how to check them, every option, and what the package guarantees.</p>
+        </div>
+        <ul>
+          <li>It does not find names in free text by itself. Name the fields, or mark the values with <code>run.keep</code>.</li>
+          <li>It cannot stop a tool that does more than its name says.</li>
+          <li>It does not protect from a person who approves everything.</li>
+          <li>It cannot prove that nobody replaced the whole log. Send the last hash somewhere else for that.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="made">Made by Sai Guttula</p>
+    <nav aria-label="Sai Guttula elsewhere">
+      <a href="https://saiguttula24.github.io/">Portfolio</a>
+      <a href="https://github.com/saiguttula24">GitHub</a>
+      <a href="https://www.linkedin.com/in/sai-guttula">LinkedIn</a>
+    </nav>
+    <p class="fine">Two Keys is open source under the MIT license. The hotel, its guests and their mails are made up.</p>
+  </footer>
+</body>
+</html>

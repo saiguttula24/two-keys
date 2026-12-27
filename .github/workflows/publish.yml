@@ -1,0 +1,35 @@
+name: Publish
+
+# Publishes to npm when a release is published on GitHub. npm knows this workflow as a trusted publisher,
+# so there is no token, and it adds the provenance: which commit and which workflow made the package.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Compare the release with the version of the package
+        run: test "$TAG" = "v$(node -p "require('./package.json').version")"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+      - run: npm ci
+      # npm publish runs the types, the tests and the build first, see prepublishOnly
+      - run: npm publish --access public

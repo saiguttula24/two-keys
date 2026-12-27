@@ -1,0 +1,9 @@
+{
+  // Everything but node.ts has to work without Node, also in browsers and on edge runtimes
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "include": ["src"],
+  "exclude": ["src/node.ts"]
+}

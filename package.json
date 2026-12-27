@@ -1,0 +1,42 @@
+{
+  "name": "two-keys",
+  "version": "0.1.0",
+  "description": "A safety layer for AI agents. It asks a person before risky actions, keeps private data away from the model and logs everything.",
+  "keywords": ["ai", "agent", "tools", "approval", "human-in-the-loop", "guardrails", "prompt-injection", "privacy", "audit-log"],
+  "license": "MIT",
+  "author": "Sai Guttula",
+  "homepage": "https://github.com/saiguttula24/two-keys#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saiguttula24/two-keys.git"
+  },
+  "bugs": "https://github.com/saiguttula24/two-keys/issues",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./node": "./dist/node.js",
+    "./openai": "./dist/openai.js",
+    "./anthropic": "./dist/anthropic.js",
+    "./ai-sdk": "./dist/ai-sdk.js"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "example": "node --import tsx examples/front-desk.ts",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "test:package": "node test/packed/check.mjs",
+    "types": "tsc --noEmit && tsc -p tsconfig.core.json",
+    "prepublishOnly": "npm run types && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "5.9"
+  }
+}

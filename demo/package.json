@@ -1,0 +1,24 @@
+{
+  "name": "two-keys-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "tsc --noEmit && tsc -p tsconfig.node.json && vite build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@types/node": "^22.20.8",
+    "jsdom": "^31.0.0",
+    "typescript": "5.9",
+    "vite": "^8.0.0",
+    "vitest": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
