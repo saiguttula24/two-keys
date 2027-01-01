@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A small TypeScript package that sits between an AI agent and its tools. It asks a person before risky actions, keeps private data away from the model and logs everything. Try it: you hold the second key.">
   <meta name="theme-color" content="#ffc91f">
-  <link rel="canonical" href="https://two-keys-guard.vercel.app/">
+  <link rel="canonical" href="https://saiguttula24.github.io/two-keys/">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://two-keys-guard.vercel.app/">
+  <meta property="og:url" content="https://saiguttula24.github.io/two-keys/">
   <meta property="og:title" content="Two Keys: the agent holds one key, a person holds the other">
   <meta property="og:description" content="An AI agent answers three mails at a hotel front desk. When it reaches for something risky, it has to wait for you. The guard is a small open-source TypeScript package.">
-  <meta property="og:image" content="https://two-keys-guard.vercel.app/preview.jpg">
+  <meta property="og:image" content="https://saiguttula24.github.io/two-keys/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Two Keys demo on a yellow page: the tool calls of an agent, and a lock that waits for your key.">
@@ -24,11 +24,10 @@
   <a class="skip" href="#developers">Skip the demo and go to the code</a>
 
   <header class="top">
-    <a class="brand" href="/" aria-label="Two Keys, start of the page"><!--sign waiting--><span>Two Keys</span></a>
+    <a class="brand" href="./" aria-label="Two Keys, start of the page"><!--sign waiting--><span>Two Keys</span></a>
     <nav aria-label="Page">
       <a class="roomy" href="#developers">For developers</a>
       <a href="https://github.com/saiguttula24/two-keys">GitHub</a>
-      <a href="https://www.npmjs.com/package/two-keys">npm</a>
     </nav>
   </header>
 
@@ -94,7 +93,7 @@
       <div class="band-head">
         <h2 id="developers-title">Add it to your agent</h2>
         <p>Two Keys has no dependencies and works with any library that lets a model call tools. It runs in Node 22 or newer and in the browser. The source is short enough to read in one sitting.</p>
-        <p class="links"><a href="https://github.com/saiguttula24/two-keys">The code on GitHub</a> <a href="https://www.npmjs.com/package/two-keys">The package on npm</a></p>
+        <p class="links"><a href="https://github.com/saiguttula24/two-keys">The code on GitHub</a></p>
       </div>
 
       <article>
@@ -108,7 +107,10 @@
           </ul>
         </div>
         <div class="codes">
-          <pre><code>npm install two-keys</code></pre>
+          <p>It is not on npm yet. Make the package from a clone, then install the file in your project:</p>
+          <pre><code>git clone https://github.com/saiguttula24/two-keys
+cd two-keys
+npm install &amp;&amp; npm run build &amp;&amp; npm pack</code></pre>
           <pre data-code="snippets/guard.ts"></pre>
         </div>
       </article>
