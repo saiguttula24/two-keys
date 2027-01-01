@@ -6,14 +6,7 @@ It also keeps private data away from the model, lets no tool send anything out w
 
 ![The demo page with the headline “The agent holds one key. You hold the other.” Two columns show what the model sees and what the tools get. Next to them is a black panel with a key, called “Your key”, where a risky call waits for your answer.](demo/public/preview.jpg)
 
-**Try it in the browser.** The demo page in the picture runs on your own computer. Start it, then open the address that it prints:
-
-```sh
-git clone https://github.com/saiguttula24/two-keys && cd two-keys
-cd demo
-npm install
-npm start
-```
+**[Try it in the browser: saiguttula24.github.io/two-keys](https://saiguttula24.github.io/two-keys/)**. You hold the second key, and the guard on the page is the real package. To run the page on your own computer, clone this repository, then `cd demo && npm install && npm start`.
 
 Or read the source: it is short and has no dependencies.
 
